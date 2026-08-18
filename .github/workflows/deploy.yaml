@@ -42,6 +42,6 @@ jobs:
               "docker pull 787417412266.dkr.ecr.ap-south-1.amazonaws.com/docker-aws:latest",
               "docker stop node-api || true",
               "docker rm node-api || true",
-              "docker run -d --name node-api -p 5000:5000 787417412266.dkr.ecr.ap-south-1.amazonaws.com/docker-aws:latest"
+              "docker run -d --name node-api -p 5000:8000 787417412266.dkr.ecr.ap-south-1.amazonaws.com/docker-aws:latest"
             ]' \
             --region ap-south-1
