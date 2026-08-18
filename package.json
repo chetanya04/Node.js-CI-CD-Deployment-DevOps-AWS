@@ -1,0 +1,14 @@
+{
+  "scripts": {
+  "start": "node dist/index.js",
+  "dev": "nodemon index.js",
+  "build": "cpx index.js dist"
+},
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "cpx": "^1.5.0",
+    "nodemon": "^3.1.14"
+  }
+}
