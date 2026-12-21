@@ -1,25 +1,17 @@
-# Stage 1: Build stage
-FROM node:18-alpine AS builder
-
+FROM node:22-alpine AS builder
 WORKDIR /build
-
 COPY package*.json ./
-RUN npm install
-
+RUN npm ci
 COPY . .
-
 RUN npm run build
 
-
-
-
-# Stage 2: Runner stage
-FROM node:18-alpine AS runner
-
+FROM node:22-alpine AS runner
+ENV NODE_ENV=production
 WORKDIR /app
-
-COPY --from=builder /build/package*.json ./
-COPY --from=builder /build/node_modules ./node_modules/
-COPY --from=builder /build/dist ./dist/
-
-CMD [ "npm", "start" ]
+COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=builder /build/dist ./dist
+USER node
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost:8000/health || exit 1
+CMD ["npm", "start"]
